@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Понимать</title>
+  <style>
+    :root{
+      --ink:#261554;
+      --muted:#6e6a7c;
+      --purple:#7b4ed1;
+      --purple-dark:#5d35ad;
+      --soft:#efe8ff;
+      --soft-2:#f6f2ff;
+      --line:#d8cdf4;
+      --dash:#cabcf0;
+      --ok:#daf5df;
+      --bad:#ffe0e0;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      background:#ffffff;
+      color:var(--ink);
+      padding:28px;
+    }
+    .page{
+      max-width:1180px;
+      margin:0 auto;
+    }
+    .header{
+      display:grid;
+      grid-template-columns:78px 1fr;
+      gap:22px;
+      align-items:center;
+      margin-bottom:30px;
+    }
+    .icon{
+      width:78px;
+      height:78px;
+      border-radius:24px;
+      background:linear-gradient(145deg,#eee6ff,#e2d6fb);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:var(--purple);
+      font-size:42px;
+      line-height:1;
+    }
+    h1{
+      margin:0;
+      font-size:52px;
+      line-height:1;
+      font-weight:800;
+      letter-spacing:-1px;
+    }
+    .subtitle{
+      margin-top:14px;
+      color:var(--muted);
+      font-size:24px;
+      font-weight:600;
+    }
+    .workspace{
+      display:grid;
+      grid-template-columns:minmax(640px, 1fr) 380px;
+      gap:28px;
+      align-items:stretch;
+    }
+    .main-card,.side-card{
+      border:2px solid var(--line);
+      border-radius:28px;
+      background:linear-gradient(180deg,#fff,#fcfbff);
+      padding:40px 24px;
+    }
+    .main-card{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      column-gap:26px;
+      row-gap:52px;
+      min-height:435px;
+    }
+    .row{
+      display:grid;
+      grid-template-columns:150px minmax(160px, 1fr);
+      gap:16px;
+      align-items:center;
+    }
+    .pronoun{
+      min-height:82px;
+      border-radius:18px;
+      background:var(--soft);
+      border:1.5px solid #ded3f6;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      font-size:30px;
+      font-weight:800;
+      padding:10px;
+      color:var(--ink);
+    }
+    .drop{
+      height:82px;
+      border:3px dashed var(--dash);
+      border-radius:18px;
+      background:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:8px;
+      transition:.15s;
+    }
+    .drop.correct{
+      background:var(--ok);
+      border-style:solid;
+      border-color:#79c98a;
+    }
+    .drop.wrong{
+      background:var(--bad);
+      border-style:solid;
+      border-color:#df7777;
+    }
+    .side-card{
+      padding:26px 22px 22px;
+      display:flex;
+      flex-direction:column;
+      min-height:435px;
+    }
+    .side-title{
+      font-size:30px;
+      font-weight:800;
+      margin:0 0 26px;
+      color:var(--ink);
+    }
+    .forms{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:14px;
+    }
+    .tile{
+      min-height:64px;
+      border-radius:28px;
+      border:2px solid var(--line);
+      background:#fff;
+      box-shadow:0 4px 10px rgba(52,31,109,.06);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:25px;
+      font-weight:800;
+      cursor:grab;
+      user-select:none;
+      padding:10px 14px;
+      color:var(--ink);
+      transition:.12s;
+      touch-action:none;
+    }
+    .tile:active{cursor:grabbing; transform:scale(.98)}
+    .ending{
+      color:var(--purple);
+      font-weight:900;
+    }
+    .reset{
+      margin-top:auto;
+      align-self:center;
+      border:0;
+      border-radius:16px;
+      background:linear-gradient(180deg,var(--purple),var(--purple-dark));
+      color:white;
+      font-size:22px;
+      font-weight:800;
+      padding:18px 34px;
+      cursor:pointer;
+      box-shadow:0 8px 16px rgba(93,53,173,.22);
+    }
+    .reset:hover{filter:brightness(.98)}
+    .ghost{opacity:.45}
+
+    @media (max-width:900px){
+      body{padding:16px}
+      h1{font-size:42px}
+      .subtitle{font-size:20px}
+      .workspace{grid-template-columns:1fr}
+      .main-card{grid-template-columns:1fr; row-gap:18px}
+      .row{grid-template-columns:140px 1fr}
+      .side-card{min-height:auto}
+      .reset{margin-top:28px}
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="icon">✎</div>
+      <div>
+        <h1>Понимать</h1>
+        <div class="subtitle">Перетащите форму глагола к правильному местоимению.</div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="main-card">
+        <div class="row">
+          <div class="pronoun">я</div>
+          <div class="drop" data-answer="ponimayu"></div>
+        </div>
+        <div class="row">
+          <div class="pronoun">мы</div>
+          <div class="drop" data-answer="ponimayem"></div>
+        </div>
+        <div class="row">
+          <div class="pronoun">ты</div>
+          <div class="drop" data-answer="ponimayesh"></div>
+        </div>
+        <div class="row">
+          <div class="pronoun">вы</div>
+          <div class="drop" data-answer="ponimayete"></div>
+        </div>
+        <div class="row">
+          <div class="pronoun">он/она/<br>оно</div>
+          <div class="drop" data-answer="ponimayet"></div>
+        </div>
+        <div class="row">
+          <div class="pronoun">они</div>
+          <div class="drop" data-answer="ponimayut"></div>
+        </div>
+      </section>
+
+      <aside class="side-card">
+        <h2 class="side-title">Формы глагола</h2>
+        <div class="forms" id="forms"></div>
+        <button class="reset" type="button" onclick="resetExercise()">Начать сначала</button>
+      </aside>
+    </main>
+  </div>
+
+<script>
+const items = [
+  {id:"ponimayu", html:"понима<span class='ending'>ю</span>"},
+  {id:"ponimayesh", html:"понима<span class='ending'>ешь</span>"},
+  {id:"ponimayet", html:"понима<span class='ending'>ет</span>"},
+  {id:"ponimayem", html:"понима<span class='ending'>ем</span>"},
+  {id:"ponimayete", html:"понима<span class='ending'>ете</span>"},
+  {id:"ponimayut", html:"понима<span class='ending'>ют</span>"}
+];
+
+let dragged = null;
+
+function shuffle(array){
+  return [...array].sort(() => Math.random() - 0.5);
+}
+
+function createTile(item){
+  const tile = document.createElement("div");
+  tile.className = "tile";
+  tile.draggable = true;
+  tile.dataset.id = item.id;
+  tile.innerHTML = item.html;
+
+  tile.addEventListener("dragstart", () => {
+    dragged = tile;
+    setTimeout(() => tile.classList.add("ghost"), 0);
+  });
+  tile.addEventListener("dragend", () => {
+    tile.classList.remove("ghost");
+    dragged = null;
+  });
+
+  tile.addEventListener("click", () => {
+    document.querySelectorAll(".tile").forEach(t => t.classList.remove("selected"));
+    tile.classList.add("selected");
+    dragged = tile;
+  });
+
+  return tile;
+}
+
+function resetExercise(){
+  const forms = document.getElementById("forms");
+  forms.innerHTML = "";
+  document.querySelectorAll(".drop").forEach(drop => {
+    drop.innerHTML = "";
+    drop.classList.remove("correct","wrong");
+  });
+  shuffle(items).forEach(item => forms.appendChild(createTile(item)));
+}
+
+document.querySelectorAll(".drop").forEach(drop => {
+  drop.addEventListener("dragover", e => e.preventDefault());
+
+  drop.addEventListener("drop", e => {
+    e.preventDefault();
+    placeTile(drop);
+  });
+
+  drop.addEventListener("click", () => {
+    const selected = document.querySelector(".tile.selected");
+    if(selected){
+      dragged = selected;
+      placeTile(drop);
+      selected.classList.remove("selected");
+    }
+  });
+});
+
+function placeTile(drop){
+  if(!dragged || drop.children.length > 0) return;
+
+  drop.appendChild(dragged);
+  drop.classList.remove("correct","wrong");
+
+  if(dragged.dataset.id === drop.dataset.answer){
+    drop.classList.add("correct");
+  } else {
+    drop.classList.add("wrong");
+  }
+}
+
+resetExercise();
+</script>
+</body>
+</html>
